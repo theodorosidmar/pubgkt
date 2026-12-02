@@ -2,7 +2,7 @@
 kotlin = "2.5.0"
 ktor = "3.6.2"
 coroutines = "1.11.0"
-android = "9.3.1"
+android = "9.5.3"
 dokka = "2.3.0"
 vanniktech = "0.37.0"
 detekt = "2.0.0-alpha.6"
