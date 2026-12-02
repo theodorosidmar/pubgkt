@@ -25,7 +25,7 @@ class HttpRetryTest {
                 retry = Retry(maxRetries = maxRetries, backoff = NoBackoff),
             )
 
-        runCatching { api.isUp() }
+        val _ = runCatching { api.isUp() }
 
         assertEquals(maxRetries + 1, engine.requestHistory.size)
     }
@@ -55,7 +55,7 @@ class HttpRetryTest {
                 ),
             )
 
-        runCatching { api.isUp() }
+        val _ = runCatching { api.isUp() }
 
         assertEquals(maxRetries + 1, timestamps.size)
         // First request has no delay

@@ -1,5 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
-import org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_4
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_5
 import org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest
 import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest
 
@@ -14,12 +14,11 @@ kotlin {
     compilerOptions {
         allWarningsAsErrors = true
         progressiveMode = true
-        apiVersion = KOTLIN_2_4
-        languageVersion = KOTLIN_2_4
+        apiVersion = KOTLIN_2_5
+        languageVersion = KOTLIN_2_5
         freeCompilerArgs.addAll(
             "-Xname-based-destructuring=complete",
             "-Xcollection-literals",
-            "-Xintrinsic-const-evaluation",
         )
     }
 
@@ -46,7 +45,6 @@ kotlin {
     iosX64()
     iosSimulatorArm64()
     watchosArm64()
-    watchosArm32()
 
     android {
         namespace = Library.GROUP
