@@ -78,7 +78,7 @@ class HttpRetryTest {
     }
 
     @Test
-    fun `retries request when thrown exception matches configured types`() = runTest {
+    fun `retries request when retryOn accepts thrown exception`() = runTest {
         class RetryableException : Throwable()
 
         var requestCount = 0
@@ -104,10 +104,10 @@ class HttpRetryTest {
     }
 
     @Test
-    fun `does not retry when thrown exception is not in configured types`() = runTest {
+    fun `does not retry when retryOn rejects thrown exception`() = runTest {
         class NonRetryableException : Throwable()
 
-        class ConfiguredException : Throwable()
+        class RetryableException : Throwable()
 
         var requestCount = 0
         val engine =
@@ -122,11 +122,31 @@ class HttpRetryTest {
                 Retry(
                     maxRetries = 3,
                     backoff = NoBackoff,
-                    retryOn = { it is ConfiguredException },
+                    retryOn = { it is RetryableException },
                 ),
             )
 
         assertFailsWith<NonRetryableException> { api.isUp() }
+        assertEquals(1, requestCount)
+    }
+
+    @Test
+    fun `does not retry thrown exceptions by default`() = runTest {
+        class SomeException : Throwable()
+
+        var requestCount = 0
+        val engine =
+            mockEngineWithHandler {
+                requestCount++
+                throw SomeException()
+            }
+        val api =
+            PubgApi(
+                engine = engine,
+                retry = Retry(maxRetries = 3, backoff = NoBackoff),
+            )
+
+        assertFailsWith<SomeException> { api.isUp() }
         assertEquals(1, requestCount)
     }
 }

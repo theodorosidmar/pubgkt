@@ -40,7 +40,7 @@ public data object NoRetry : RetryPolicy {
  *     retry = Retry(
  *         maxRetries = 3,
  *         backoff = ExponentialBackoff(baseDelayMs = 500),
- *         retryOnExceptions = [IOException::class],
+ *         retryOn = { it is IOException },
  *     ),
  * )
  * ```

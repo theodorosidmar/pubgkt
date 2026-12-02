@@ -14,6 +14,7 @@
     "leaderboards": "tsx src/leaderboards.ts",
     "mastery": "tsx src/mastery.ts",
     "stats": "tsx src/stats.ts",
+    "retry": "tsx src/retry.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

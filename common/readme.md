@@ -161,6 +161,8 @@ val api = PubgApi(
             baseDelayMs = 1_000,
             maxDelayMs = 60_000,
         ),
+        // Also retry when a thrown exception matches (server errors are always retried)
+        retryOn = { it is IOException },
     ),
 )
 ```
