@@ -1,10 +1,16 @@
 name: Deploy Docs & Coverage Badges
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-  release:
-    types: [published]
+    # Only redeploy when something that affects the published site changes:
+    # Kotlin sources/tests (API docs + coverage badges), build logic, or this workflow.
+    # Dependency bumps, readmes, samples and other workflows don't trigger a deploy.
+    paths:
+      - "*/src/**"
+      - "core/build.gradle.kts"
+      - ".github/workflows/pages.yml"
 
 permissions:
   contents: read
