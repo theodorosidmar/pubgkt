@@ -1,8 +1,6 @@
 package dev.pubgkt
 
 import kotlin.js.JsExport
-import kotlin.js.JsName
-import kotlin.reflect.KClass
 
 /**
  * Defines the retry behavior for failed HTTP requests made by [PubgApi].
@@ -34,7 +32,7 @@ public data object NoRetry : RetryPolicy {
  * Enables automatic retries for failed HTTP requests.
  *
  * Server errors (5xx responses) are always retried up to [maxRetries] times.
- * Additionally, exceptions matching [retryOnExceptions] will trigger a retry.
+ * Additionally, exceptions for which [retryOn] returns `true` will trigger a retry.
  *
  * ```kotlin
  * val api = PubgApi(
@@ -49,34 +47,16 @@ public data object NoRetry : RetryPolicy {
  *
  * @param maxRetries Maximum number of retry attempts after the initial request fails.
  * @param backoff The delay strategy between retry attempts. Defaults to [NoBackoff].
- * @param retryOnExceptions Exception types that should trigger a retry.
- *   Only exact type matches or subclasses are considered.
+ * @param retryOn Decides whether a thrown exception should trigger a retry.
+ *   Defaults to never retrying on exceptions.
  * @see BackoffStrategy
  */
 @JsExport
-@ConsistentCopyVisibility
-public data class Retry @JsExport.Ignore constructor(
+public data class Retry(
     val maxRetries: Int = 5,
     val backoff: BackoffStrategy = NoBackoff,
-    @JsExport.Ignore
-    val retryOnExceptions: List<KClass<out Throwable>> = [],
+    val retryOn: (Throwable) -> Boolean = { false },
 ) : RetryPolicy {
-
-    /**
-     * `List<KClass<out Throwable>>` cannot be exported to JavaScript.
-     * This secondary constructor allows JavaScript consumers to instantiate [Retry]
-     * meanwhile [retryOnExceptions] property is fully ignored.
-     */
-    @JsName("create")
-    public constructor(
-        maxRetries: Int = 5,
-        backoff: BackoffStrategy = NoBackoff,
-    ) : this(
-        maxRetries = maxRetries,
-        backoff = backoff,
-        retryOnExceptions = [],
-    )
-
     override val enabled: Boolean = true
 }
 

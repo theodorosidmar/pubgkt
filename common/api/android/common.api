@@ -98,20 +98,18 @@ public final class dev/pubgkt/PubgApi {
 
 public final class dev/pubgkt/Retry : dev/pubgkt/RetryPolicy {
 	public fun <init> ()V
-	public fun <init> (ILdev/pubgkt/BackoffStrategy;)V
-	public synthetic fun <init> (ILdev/pubgkt/BackoffStrategy;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public fun <init> (ILdev/pubgkt/BackoffStrategy;Ljava/util/List;)V
-	public synthetic fun <init> (ILdev/pubgkt/BackoffStrategy;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ILdev/pubgkt/BackoffStrategy;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (ILdev/pubgkt/BackoffStrategy;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()I
 	public final fun component2 ()Ldev/pubgkt/BackoffStrategy;
-	public final fun component3 ()Ljava/util/List;
-	public final fun copy (ILdev/pubgkt/BackoffStrategy;Ljava/util/List;)Ldev/pubgkt/Retry;
-	public static synthetic fun copy$default (Ldev/pubgkt/Retry;ILdev/pubgkt/BackoffStrategy;Ljava/util/List;ILjava/lang/Object;)Ldev/pubgkt/Retry;
+	public final fun component3 ()Lkotlin/jvm/functions/Function1;
+	public final fun copy (ILdev/pubgkt/BackoffStrategy;Lkotlin/jvm/functions/Function1;)Ldev/pubgkt/Retry;
+	public static synthetic fun copy$default (Ldev/pubgkt/Retry;ILdev/pubgkt/BackoffStrategy;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ldev/pubgkt/Retry;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBackoff ()Ldev/pubgkt/BackoffStrategy;
 	public fun getEnabled ()Z
 	public final fun getMaxRetries ()I
-	public final fun getRetryOnExceptions ()Ljava/util/List;
+	public final fun getRetryOn ()Lkotlin/jvm/functions/Function1;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

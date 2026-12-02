@@ -133,8 +133,7 @@ final class dev.pubgkt/PubgApi { // dev.pubgkt/PubgApi|null[0]
 }
 
 final class dev.pubgkt/Retry : dev.pubgkt/RetryPolicy { // dev.pubgkt/Retry|null[0]
-    constructor <init>(kotlin/Int = ..., dev.pubgkt/BackoffStrategy = ...) // dev.pubgkt/Retry.<init>|<init>(kotlin.Int;dev.pubgkt.BackoffStrategy){}[0]
-    constructor <init>(kotlin/Int = ..., dev.pubgkt/BackoffStrategy = ..., kotlin.collections/List<kotlin.reflect/KClass<out kotlin/Throwable>> = ...) // dev.pubgkt/Retry.<init>|<init>(kotlin.Int;dev.pubgkt.BackoffStrategy;kotlin.collections.List<kotlin.reflect.KClass<out|kotlin.Throwable>>){}[0]
+    constructor <init>(kotlin/Int = ..., dev.pubgkt/BackoffStrategy = ..., kotlin/Function1<kotlin/Throwable, kotlin/Boolean> = ...) // dev.pubgkt/Retry.<init>|<init>(kotlin.Int;dev.pubgkt.BackoffStrategy;kotlin.Function1<kotlin.Throwable,kotlin.Boolean>){}[0]
 
     final val backoff // dev.pubgkt/Retry.backoff|{}backoff[0]
         final fun <get-backoff>(): dev.pubgkt/BackoffStrategy // dev.pubgkt/Retry.backoff.<get-backoff>|<get-backoff>(){}[0]
@@ -142,13 +141,13 @@ final class dev.pubgkt/Retry : dev.pubgkt/RetryPolicy { // dev.pubgkt/Retry|null
         final fun <get-enabled>(): kotlin/Boolean // dev.pubgkt/Retry.enabled.<get-enabled>|<get-enabled>(){}[0]
     final val maxRetries // dev.pubgkt/Retry.maxRetries|{}maxRetries[0]
         final fun <get-maxRetries>(): kotlin/Int // dev.pubgkt/Retry.maxRetries.<get-maxRetries>|<get-maxRetries>(){}[0]
-    final val retryOnExceptions // dev.pubgkt/Retry.retryOnExceptions|{}retryOnExceptions[0]
-        final fun <get-retryOnExceptions>(): kotlin.collections/List<kotlin.reflect/KClass<out kotlin/Throwable>> // dev.pubgkt/Retry.retryOnExceptions.<get-retryOnExceptions>|<get-retryOnExceptions>(){}[0]
+    final val retryOn // dev.pubgkt/Retry.retryOn|{}retryOn[0]
+        final fun <get-retryOn>(): kotlin/Function1<kotlin/Throwable, kotlin/Boolean> // dev.pubgkt/Retry.retryOn.<get-retryOn>|<get-retryOn>(){}[0]
 
     final fun component1(): kotlin/Int // dev.pubgkt/Retry.component1|component1(){}[0]
     final fun component2(): dev.pubgkt/BackoffStrategy // dev.pubgkt/Retry.component2|component2(){}[0]
-    final fun component3(): kotlin.collections/List<kotlin.reflect/KClass<out kotlin/Throwable>> // dev.pubgkt/Retry.component3|component3(){}[0]
-    final fun copy(kotlin/Int = ..., dev.pubgkt/BackoffStrategy = ..., kotlin.collections/List<kotlin.reflect/KClass<out kotlin/Throwable>> = ...): dev.pubgkt/Retry // dev.pubgkt/Retry.copy|copy(kotlin.Int;dev.pubgkt.BackoffStrategy;kotlin.collections.List<kotlin.reflect.KClass<out|kotlin.Throwable>>){}[0]
+    final fun component3(): kotlin/Function1<kotlin/Throwable, kotlin/Boolean> // dev.pubgkt/Retry.component3|component3(){}[0]
+    final fun copy(kotlin/Int = ..., dev.pubgkt/BackoffStrategy = ..., kotlin/Function1<kotlin/Throwable, kotlin/Boolean> = ...): dev.pubgkt/Retry // dev.pubgkt/Retry.copy|copy(kotlin.Int;dev.pubgkt.BackoffStrategy;kotlin.Function1<kotlin.Throwable,kotlin.Boolean>){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.pubgkt/Retry.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.pubgkt/Retry.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.pubgkt/Retry.toString|toString(){}[0]

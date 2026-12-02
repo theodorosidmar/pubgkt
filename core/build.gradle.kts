@@ -96,7 +96,10 @@ tasks.register("assembleNpmPackages") {
     description = "Splits core JS compilation into per-module npm packages"
 
     dependsOn("assembleJsPackage")
-    libraryModules.forEach { mod -> dependsOn(":$mod:compileProductionLibraryKotlinJs") }
+    libraryModules.forEach { mod ->
+        dependsOn(":$mod:compileProductionLibraryKotlinJs")
+        dependsOn(":$mod:jsProductionLibraryGenerateTypeScriptDefinitions")
+    }
 
     val coreJsDir = layout.buildDirectory.dir("packages/js")
     val outputDir = layout.buildDirectory.dir("npmPackages")
@@ -105,7 +108,7 @@ tasks.register("assembleNpmPackages") {
     // Resolve .d.mts paths at configuration time as plain strings (configuration-cache safe)
     val dtsPaths: Map<String, String> = libraryModules.associateWith { mod ->
         project(":$mod").layout.buildDirectory
-            .file("compileSync/js/main/productionLibrary/kotlin/pubgkt-$mod.d.mts")
+            .file("compileSync/js/main/productionLibrary/typescript-definitions/pubgkt-$mod.d.mts")
             .get().asFile.absolutePath
     }
     val modules = libraryModules.toList()
@@ -155,7 +158,7 @@ tasks.register("assembleNpmPackages") {
         // --- Non-common modules ---
         val ktListDeclaration = Regex(
             """(?s)^type Nullable<T>.*?declare function KtSingleton.*?\n""" +
-            """export declare interface KtList<E>.*?\}\n""" +
+            """export declare interface KtList<(?:out )?E>.*?\}\n""" +
             """export declare namespace KtList \{.*?\}\n"""
         )
 

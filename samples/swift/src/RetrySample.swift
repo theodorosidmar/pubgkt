@@ -24,7 +24,7 @@ func main() async throws {
         let api = PubgApi(
             apiKey: apiKey,
             rateLimiter: RateLimiterCompanion.shared.None,
-            retry: Retry(maxRetries: 3, backoff: NoBackoff.shared, retryOnExceptions: [])
+            retry: Retry(maxRetries: 3, backoff: NoBackoff.shared, retryOn: { _ in KotlinBoolean(bool: false) })
         )
         let up = try await api.isUp()
         print("API is up: \(up)")
@@ -38,7 +38,7 @@ func main() async throws {
             retry: Retry(
                 maxRetries: 3,
                 backoff: ExponentialBackoff(base: 2.0, baseDelayMs: 1000, maxDelayMs: 60_000, randomizationMs: 1000),
-                retryOnExceptions: []
+                retryOn: { _ in KotlinBoolean(bool: false) }
             )
         )
         let up = try await api.isUp()
@@ -58,7 +58,7 @@ func main() async throws {
                     maxDelayMs: 30_000,
                     randomizationMs: 200
                 ),
-                retryOnExceptions: []
+                retryOn: { _ in KotlinBoolean(bool: false) }
             )
         )
         let up = try await api.isUp()

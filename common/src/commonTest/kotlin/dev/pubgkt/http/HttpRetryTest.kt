@@ -95,7 +95,7 @@ class HttpRetryTest {
                 Retry(
                     maxRetries = maxRetries,
                     backoff = NoBackoff,
-                    retryOnExceptions = [RetryableException::class],
+                    retryOn = { it is RetryableException },
                 ),
             )
 
@@ -122,7 +122,7 @@ class HttpRetryTest {
                 Retry(
                     maxRetries = 3,
                     backoff = NoBackoff,
-                    retryOnExceptions = [ConfiguredException::class],
+                    retryOn = { it is ConfiguredException },
                 ),
             )
 

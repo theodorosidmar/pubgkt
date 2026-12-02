@@ -101,7 +101,7 @@ private fun HttpClientConfig<*>.configureHttpRetry() {
     pubgApi.retry as Retry
 
     install(HttpRequestRetry) {
-        val (maxRetries, backoff, retryOnExceptions) = pubgApi.retry
+        val (maxRetries, backoff, retryOn) = pubgApi.retry
 
         if (maxRetries > 0) {
             retryOnServerErrors(maxRetries = maxRetries)
@@ -118,11 +118,7 @@ private fun HttpClientConfig<*>.configureHttpRetry() {
             )
         }
 
-        if (retryOnExceptions.isNotEmpty()) {
-            retryOnExceptionIf { _, cause ->
-                retryOnExceptions.any { throwable -> throwable.isInstance(cause) }
-            }
-        }
+        retryOnExceptionIf { _, cause -> retryOn(cause) }
     }
 }
 
